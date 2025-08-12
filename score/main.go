@@ -87,16 +87,6 @@ func main() {
 			continue
 		}
 
-		// 检查是否提供了位次信息
-		hasRank := rank > 0
-
-		// 显示个性化推荐
-		if hasRank {
-			fmt.Printf("\n=== 基于%d分、位次%d的学校推荐 ===\n", score, rank)
-		} else {
-			fmt.Printf("\n=== 基于%d分的学校推荐 (未提供位次) ===\n", score)
-		}
-
 		// 生成推荐
 		recommendations := advancedAnalysis.GenerateRecommendationsWithRank(score, rank)
 		displayRecommendations(recommendations, score, rank)

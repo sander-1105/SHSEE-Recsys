@@ -56,7 +56,7 @@ type SchoolRecommendation struct {
 ### 快速开始
 ```bash
 # 编译程序
-go build -o main main.go analysis_tools.go real_data_example.go csv_reader.go
+go build -o main *.go
 
 # 运行程序
 ./main
