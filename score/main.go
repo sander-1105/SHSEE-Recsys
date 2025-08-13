@@ -53,7 +53,7 @@ func main() {
 			break
 		}
 
-		score, err := strconv.Atoi(input)
+		score, err := strconv.ParseFloat(input, 64)
 		if err != nil {
 			fmt.Println("请输入有效的数字分数！")
 			continue
@@ -157,12 +157,12 @@ func createTemplateFile() {
 // 添加一些辅助函数
 
 // displayRecommendations 显示推荐结果
-func displayRecommendations(recommendations []SchoolRecommendation, score int, rank int) {
+func displayRecommendations(recommendations []SchoolRecommendation, score float64, rank int) {
 	hasRank := rank > 0
 	if hasRank {
-		fmt.Printf("\n=== 基于%d分、位次%d的学校推荐 ===\n", score, rank)
+		fmt.Printf("\n=== 基于%.1f分、位次%d的学校推荐 ===\n", score, rank)
 	} else {
-		fmt.Printf("\n=== 基于%d分的学校推荐 (未提供位次) ===\n", score)
+		fmt.Printf("\n=== 基于%.1f分的学校推荐 (未提供位次) ===\n", score)
 	}
 
 	// 按推荐类型分组显示

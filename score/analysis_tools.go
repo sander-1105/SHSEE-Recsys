@@ -17,13 +17,13 @@ func NewAdvancedAnalysis(schools []School) *AdvancedAnalysis {
 }
 
 // PredictAdmissionChance 预测录取概率
-func (aa *AdvancedAnalysis) PredictAdmissionChance(score int, school School) float64 {
+func (aa *AdvancedAnalysis) PredictAdmissionChance(score float64, school School) float64 {
 	// 基于分数差距计算概率，不使用录取率
-	scoreDiff := float64(score - school.UnifiedScore)
+	scoreDiff := score - float64(school.UnifiedScore)
 
 	// 如果分数低于统招线，考虑调剂线
-	if score < school.UnifiedScore {
-		scoreDiff = float64(score - school.AdjustmentScore)
+	if score < float64(school.UnifiedScore) {
+		scoreDiff = score - float64(school.AdjustmentScore)
 	}
 
 	// 根据分数差距计算概率
@@ -47,7 +47,7 @@ func (aa *AdvancedAnalysis) PredictAdmissionChance(score int, school School) flo
 }
 
 // GenerateRecommendationsWithRank 基于分数和位次生成推荐
-func (aa *AdvancedAnalysis) GenerateRecommendationsWithRank(score int, rank int) []SchoolRecommendation {
+func (aa *AdvancedAnalysis) GenerateRecommendationsWithRank(score float64, rank int) []SchoolRecommendation {
 	var recommendations []SchoolRecommendation
 
 	// 按统招分数线排序学校
@@ -58,7 +58,7 @@ func (aa *AdvancedAnalysis) GenerateRecommendationsWithRank(score int, rank int)
 	})
 
 	for _, school := range sortedSchools {
-		scoreDiff := score - school.UnifiedScore
+		scoreDiff := int(score - float64(school.UnifiedScore))
 		rankDiff := 0
 		if rank > 0 {
 			rankDiff = rank - school.UnifiedRank
