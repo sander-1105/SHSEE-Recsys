@@ -158,14 +158,14 @@ go build -o main *.go
 ### 安装步骤
 1. 克隆项目到本地
 2. 进入项目目录
-3. 编译程序：`go build -o main main.go analysis_tools.go real_data_example.go csv_reader.go`
+3. 编译程序：`go build -o main *.go`
 4. 运行程序：`./main`
 
 ### 快速安装
 ```bash
 git clone <repository-url>
 cd score
-go build -o main main.go analysis_tools.go real_data_example.go csv_reader.go
+go build -o main *.go
 ./main
 ```
 
